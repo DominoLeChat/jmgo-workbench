@@ -164,7 +164,6 @@ final class Sources {
                 case "iris_moves": return com.jmgo.setting.diagnostics.IrisWear.total();
                 case "iris_steps": return com.jmgo.setting.diagnostics.IrisWear.steps();
                 case "laser_hours": return com.jmgo.setting.diagnostics.LaserWear.total();
-                case "laser_hours_before": return com.jmgo.setting.diagnostics.LaserWear.earlier();
                 case "laser_hours_75": case "laser_hours_50": case "laser_hours_25": case "laser_hours_0":
                     return com.jmgo.setting.diagnostics.LaserWear.hours(Integer.parseInt(e.key.substring(12)));
                 case "cooling_check": return com.jmgo.setting.diagnostics.LaserWear.cooling();

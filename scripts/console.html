@@ -121,7 +121,7 @@ const names={gaming_mode:'Gaming mode',input:'Current input',source:'Source',pic
  laser1_temp:'Laser 1',laser2_temp:'Laser 2',laser3_temp:'Laser 3',laser4_temp:'Laser 4',lens_temp:'Lens',system_temp:'Processor',dmd_temp:'DMD chip',laser_max:'Hottest laser',
  throttled:'Processor slowed by heat',cpu_usage:'Processor load',cpu_freq_pct:'Processor clock',memory_available:'Free memory',memory_total:'Total memory',storage_free:'Free storage',boot_time:'Running for',
  iris_moves_today:'Movements today',iris_moves:'Movements in total',iris_steps:'Motor steps',mcu_lsr_status:'Iris controller',mcu_motor_status:'Motor controller',mcu_lsr_version:'Iris controller version',mcu_motor_version:'Motor controller version',
- laser_hours:'Total',laser_hours_before:'Screen on before counting',laser_hours_75:'At 75–100 % power',laser_hours_50:'At 50–75 % power',laser_hours_25:'At 25–50 % power',laser_hours_0:'Below 25 % power',cooling_check:'Cooling check',cooling_extra:'Extra cooling effort',cooling_dust:'Dust suspected',
+ laser_hours:'Total',laser_hours_75:'At 75–100 % power',laser_hours_50:'At 50–75 % power',laser_hours_25:'At 25–50 % power',laser_hours_0:'Below 25 % power',cooling_check:'Cooling check',cooling_extra:'Extra cooling effort',cooling_dust:'Dust suspected',
  mcu_fault:'Controller fault',lsr_reported:'Speckle reduction (LSR)',wifi_rssi:'Wi-Fi signal',region_guard:'Region Guard',autorestore_memory:'AI dynamic black to restore',autorestore_pending:'Restore on hold',
  mqtt_publishes:'Messages sent',mqtt_reconnects:'Reconnections',mqtt_bytes:'Data sent',mqtt_cpu_ms:'Processor time used',power:'Display',firmware:'Firmware',dlp_version:'DLP version',dlp_model:'DLP model',apk_version:'App'};
 const words={dynamic:'Dynamic',ON:'On',OFF:'Off',on:'On',off:'Off',HDMI:'HDMI 1',HDMI2:'HDMI 2',STORAGE:'Storage'};
@@ -371,7 +371,7 @@ function health(root){
  group(root,'Fans','fan_duty fan_mode','',r=>{trend('fan1_rpm',r);trend('fan2_rpm',r)});
  if(historyRows.length>1)group(root,'Since you opened this page','','',r=>{trend('dmd_temp',r);trend('laser_max',r)});
  group(root,'Dust','cooling_check cooling_extra cooling_dust','Compares the cooling with the first ten evenings. After cleaning, choose Reset cooling reference in Projector health on the projector.');
- group(root,'Laser hours','laser_hours laser_hours_before laser_hours_75 laser_hours_50 laser_hours_25 laser_hours_0','The total starts with the screen-on time kept by Android. Power levels are counted by this app, from 1.3.0.');
+ group(root,'Laser hours','laser_hours laser_hours_75 laser_hours_50 laser_hours_25 laser_hours_0');
  group(root,'Iris wear','iris_moves_today iris_moves iris_steps','These counts are a minimum. Very quick movements can be counted once.');
  group(root,'Controllers','mcu_lsr_status mcu_motor_status mcu_fault mcu_lsr_version mcu_motor_version lsr_reported');
  group(root,'Processor and memory','system_temp throttled cpu_usage cpu_freq_pct memory_available memory_total storage_free boot_time')

@@ -122,7 +122,6 @@ final class Ent {
         add(new Ent("iris_moves","Iris movements","health",7).sum().diag().icon("mdi:camera-iris"));
         add(new Ent("iris_steps","Iris motor steps","health",7).sum().diag().icon("mdi:camera-iris"));
         add(new Ent("laser_hours","Laser hours","health",7).unit("h").dc("duration").sum().diag().icon("mdi:timer-sand"));
-        add(new Ent("laser_hours_before","Screen on before counting","health",7).unit("h").dc("duration").sum().diag().icon("mdi:timer-sand"));
         add(new Ent("laser_hours_75","Laser at 75–100 %","health",7).unit("h").dc("duration").sum().diag().icon("mdi:timer-sand"));
         add(new Ent("laser_hours_50","Laser at 50–75 %","health",7).unit("h").dc("duration").sum().diag().icon("mdi:timer-sand"));
         add(new Ent("laser_hours_25","Laser at 25–50 %","health",7).unit("h").dc("duration").sum().diag().icon("mdi:timer-sand"));

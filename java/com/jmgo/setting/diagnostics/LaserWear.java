@@ -161,13 +161,11 @@ public final class LaserWear {
 
     /** Everything: the screen-on time before our count, then the measured laser time. */
     public static synchronized String total() { return store==null ? null : format(Math.max(0,earlier)+counted()); }
-    /** Null until Android's screen-on time has been read. */
-    public static synchronized String earlier() { return store==null || earlier<0 ? null : format(earlier); }
-    /** @param band lower limit in percent. Null when nothing is counted. */
+    /** @param band lower limit in percent. The time before our count is taken as full power. Null when nothing is counted. */
     public static synchronized String hours(int band) {
         if (store==null) return null;
         long[] ms=hours.times();
-        long total=0;
+        long total=band==LaserHours.BANDS[0] ? Math.max(0,earlier) : 0;
         for (int i=0;i<ms.length;i++) if (LaserHours.BANDS[i]==band) total+=ms[i];
         return format(total);
     }
